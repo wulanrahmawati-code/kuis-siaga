@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tantangan Penolong Pertama – Kuis Siaga Bencana</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{--bg:#fff6e6;--ink:#14243b;--card:#fff;--line:#e3d6bd;--mut:#5b6b80;--or:#f26b21;--yel:#ffc83d;--grn:#1f9d6b;--red:#d9435a;--blu:#2c6bd6;--shadow:#14243b;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1a2e;--ink:#f1f5fb;--card:#17294a;--line:#2b4168;--mut:#a9bad2;--or:#ff8440;--yel:#ffd45e;--grn:#3ed39a;--red:#ff6f86;--blu:#8db4ff;--shadow:#000;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1a2e;--ink:#f1f5fb;--card:#17294a;--line:#2b4168;--mut:#a9bad2;--or:#ff8440;--yel:#ffd45e;--grn:#3ed39a;--red:#ff6f86;--blu:#8db4ff;--shadow:#000;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:18px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;background-image:radial-gradient(circle at 12% 8%,color-mix(in srgb,var(--yel) 30%,transparent) 0 120px,transparent 121px),radial-gradient(circle at 92% 90%,color-mix(in srgb,var(--or) 22%,transparent) 0 150px,transparent 151px)}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0 0 .5rem}
+.wrap{max-width:680px;margin:0 auto;padding:1rem}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--shadow);padding:1.2rem}
+.btn{font:700 1.05rem "Atkinson Hyperlegible",sans-serif;border:3px solid var(--ink);background:var(--or);color:#1a0d02;padding:.7rem 1.3rem;border-radius:14px;box-shadow:4px 4px 0 var(--shadow);cursor:pointer;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--shadow)}
+.btn.g{background:var(--card);color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:4px solid var(--blu);outline-offset:3px}
+input[type=text]{width:100%;font:inherit;padding:.7rem .9rem;border:3px solid var(--ink);border-radius:12px;background:var(--bg);color:var(--ink);margin:.25rem 0 .8rem}
+label{font-weight:700}
+.hero{text-align:center}
+.hero .big{font-size:4rem;line-height:1}
+.hero h1{font-size:clamp(2rem,8vw,3rem)}
+.stripe{height:16px;border-radius:99px;border:3px solid var(--ink);background:repeating-linear-gradient(-45deg,var(--yel) 0 14px,var(--ink) 14px 28px);margin:.8rem 0}
+.hud{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-bottom:.7rem}
+.pill{background:var(--card);border:3px solid var(--ink);border-radius:99px;padding:.1rem .8rem;font-weight:700;font-size:.95rem}
+.lvl{background:var(--yel);color:#14243b}
+.bar{height:14px;border:3px solid var(--ink);border-radius:99px;background:var(--card);overflow:hidden;margin-bottom:.8rem}
+.bar i{display:block;height:100%;width:100%;background:var(--grn);transform-origin:left;transition:width .25s}
+.pbar i{background:var(--blu)}
+.q{font:800 1.3rem "Bricolage Grotesque",sans-serif;margin:.4rem 0 1rem}
+.opts{display:grid;gap:.6rem}
+.o{display:flex;gap:.7rem;align-items:flex-start;text-align:left;width:100%;font:inherit;padding:.75rem .9rem;border:3px solid var(--ink);border-radius:14px;background:var(--card);color:var(--ink);box-shadow:3px 3px 0 var(--shadow);cursor:pointer}
+.o b{flex:none;width:2rem;height:2rem;display:grid;place-items:center;border-radius:50%;background:var(--yel);color:#14243b;border:2px solid var(--ink)}
+.o.sel{background:color-mix(in srgb,var(--blu) 22%,var(--card))}
+.o.ok{background:color-mix(in srgb,var(--grn) 35%,var(--card))}
+.o.no{background:color-mix(in srgb,var(--red) 35%,var(--card));animation:shake .35s}
+.o:disabled{cursor:default;color:var(--ink)}
+.tf{grid-template-columns:1fr 1fr}.tf .o{justify-content:center;font-size:1.3rem;font-weight:800;padding:1.2rem}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{margin-top:1rem;padding:.8rem 1rem;border:3px solid var(--ink);border-radius:14px}
+.fb.ok{background:color-mix(in srgb,var(--grn) 28%,var(--card))}.fb.no{background:color-mix(in srgb,var(--red) 26%,var(--card))}
+.fb strong{font:800 1.2rem "Bricolage Grotesque",sans-serif;display:block}
+.score{font:800 clamp(4rem,22vw,7rem) "Bricolage Grotesque",sans-serif;line-height:1;color:var(--or);text-shadow:3px 3px 0 var(--shadow)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.6rem;margin:1rem 0}
+.grid div{border:3px solid var(--ink);border-radius:14px;padding:.5rem;text-align:center;background:var(--bg)}
+.grid b{display:block;font:800 1.6rem "Bricolage Grotesque",sans-serif}
+details{border:2px solid var(--ink);border-radius:12px;padding:.5rem .8rem;margin:.5rem 0;background:var(--bg)}
+summary{cursor:pointer;font-weight:700}
+.conf{position:fixed;top:-2rem;font-size:1.6rem;pointer-events:none;animation:fall linear forwards;z-index:9}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.conf{display:none}.o.no{animation:none}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section id="s0" class="card hero">
+<div class="big">🚑⛑️</div>
+<h1>Tantangan Penolong Pertama</h1>
+<p>Kuis seru Siaga Bencana untuk Kelas IX. Jawab 19 soal, kumpulkan combo, dan raih gelar Pahlawan Siaga!</p>
+<div class="stripe"></div>
+<div style="text-align:left">
+<label for="nm">Nama kamu</label><input type="text" id="nm" autocomplete="name" placeholder="Contoh: Dika Pratama" maxlength="40">
+<label for="kl">Kelas</label><input type="text" id="kl" placeholder="Contoh: IX-B" maxlength="12">
+</div>
+<p id="er" style="color:var(--red);font-weight:700;min-height:1.5rem" aria-live="polite"></p>
+<button class="btn" id="go">Mulai tantangan</button>
+<p style="color:var(--mut);font-size:.9rem;margin-top:1rem">Level 1 pilihan ganda • Level 2 pilih semua yang benar • Level 3 benar atau salah • Level 4 kasus siaga. Setiap klik langsung ada hasilnya. Nilai = jawaban benar ÷ 19 × 100.</p>
+<button class="btn g" id="th" style="padding:.3rem .8rem;font-size:.9rem" aria-label="Ganti tema terang atau gelap">◐ Tema</button>
+</section>
+
+<section id="s1" hidden>
+<div class="hud"><span class="pill lvl" id="lv"></span><span class="pill" id="no"></span><span class="pill" id="xp">⭐ 0</span><span class="pill" id="cb" hidden>🔥 combo</span></div>
+<div class="bar pbar" aria-hidden="true"><i id="pg"></i></div>
+<div class="card">
+<div class="q" id="q"></div>
+<p id="hn" style="color:var(--mut);margin:-.4rem 0 .8rem" hidden>Klik jawaban satu per satu. Hasilnya langsung muncul.</p>
+<div class="opts" id="op"></div>
+<div id="fb" class="fb" hidden aria-live="polite"></div>
+<p style="text-align:right;margin:1rem 0 0"><button class="btn" id="nx" hidden>Lanjut</button></p>
+</div>
+</section>
+
+<section id="s2" class="card hero" hidden>
+<div class="big" id="rk"></div>
+<h2 id="rt"></h2>
+<p><b id="rn"></b> • Kelas <b id="rc"></b></p>
+<div class="score" id="sc"></div>
+<p id="fm" style="margin:0;color:var(--mut)"></p>
+<div class="grid"><div><b id="bn"></b>jawaban benar</div><div><b id="mc"></b>combo terbaik</div></div>
+<div id="lvs" style="text-align:left"></div>
+<p><button class="btn" id="re">Main lagi</button> <button class="btn g" id="cp">Salin hasil</button></p>
+<p id="cm" style="color:var(--mut);font-size:.9rem" aria-live="polite">Foto layar kartu ini untuk dikumpulkan ke gurumu.</p>
+</section>
+
+</div>
+<script>
+var L=["Level 1: Pilihan Ganda","Level 2: Pilih Semua yang Benar","Level 3: Benar atau Salah","Level 4: Kasus Siaga"];
+var TF=["Benar","Salah"];
+var Q=[
+{l:0,t:"s",q:"Saat gempa besar di tepi pantai, kamu melihat air laut tiba-tiba surut. Berdasarkan kearifan lokal smong, tindakan yang paling tepat adalah …",o:["Mendekat ke pantai untuk melihat lebih jelas","Segera lari ke tempat yang tinggi","Mengambil ikan yang tertinggal di pantai","Kembali ke rumah mengambil barang berharga"],a:[1],e:"Smong berpesan: air laut surut setelah gempa besar adalah tanda tsunami. Segera lari ke tempat tinggi."},
+{l:0,t:"s",q:"Contoh mitigasi nonstruktural yang sekaligus mencegah cedera saat evakuasi adalah …",o:["Pembangunan tanggul laut","Pemasangan pompa air","Pembangunan rumah tahan gempa","Simulasi evakuasi dengan berjalan cepat dan tertib, tidak berlari di tangga"],a:[3],e:"Tanggul, pompa, dan rumah tahan gempa adalah mitigasi struktural (fisik). Simulasi evakuasi adalah edukasi, jadi nonstruktural."},
+{l:0,t:"s",q:"Kamu tiba di lereng yang baru longsor dan menemukan anak terluka. Hal pertama yang harus dipastikan sebelum mendekat adalah …",o:["Denyut nadi anak tersebut","Anak tersebut sudah diberi minum","Lokasi aman dari longsor susulan","Anak tersebut segera dibawa ke rumah"],a:[2],e:"Mulai dari Danger. Penolong yang celaka tidak bisa menolong siapa pun."},
+{l:0,t:"s",q:"Dika sadar, pergelangan kakinya bengkak dan nyeri setelah terpeleset saat evakuasi gempa. Prinsip pertolongan pertama yang paling tepat adalah …",o:["RICE","RJP","Dipijat keras agar bengkak hilang","Dibiarkan berjalan sampai titik kumpul"],a:[0],e:"Cedera sendi ringan–sedang pada korban sadar ditangani dengan RICE: Rest, Ice, Compression, Elevation."},
+{l:0,t:"s",q:"Lembaga yang bertugas mencari dan menolong korban yang hilang atau tertimbun adalah …",o:["BMKG","BASARNAS","Kementerian Keuangan","OSIS"],a:[1],e:"BASARNAS adalah Badan Nasional Pencarian dan Pertolongan."},
+{l:0,t:"s",q:"Contoh aksi nyata siswa yang mendukung SDGs 11 melalui sekolah yang aman adalah …",o:["Menebang pohon di lereng dekat sekolah","Membuang sampah ke saluran air","Memeriksa jalur evakuasi dan kotak P3K sekolah, lalu mengusulkan perbaikan","Membiarkan tangga yang licin tanpa diperbaiki"],a:[2],e:"SDGs 11 menuntut permukiman dan sekolah yang aman dan tangguh bencana."},
+{l:1,t:"m",q:"Sinta (8 tahun) basah kuyup dan menggigil setelah banjir, tetapi masih sadar. Tindakan yang tepat adalah … (ketuk 2 jawaban yang benar)",o:["Memindahkannya ke tempat kering dan terlindung, lalu mengganti pakaian basah dengan pakaian kering dan menyelimutinya","Membiarkannya tetap basah agar terbiasa","Memijat tubuhnya dengan keras","Memberinya minuman hangat karena ia sadar"],a:[0,3],e:"Hangatkan korban: tempat kering, pakaian kering, selimut, dan minum hangat bila sadar. Jangan memijat keras."},
+{l:1,t:"m",q:"Kegiatan yang mendukung SDGs 13 (penanganan perubahan iklim) adalah … (ketuk 2 jawaban yang benar)",o:["Menanam pohon di bantaran sungai","Membuang sampah ke sungai","Mengikuti pelatihan siaga bencana dan berhemat energi di rumah","Menebang pohon di lereng rawan longsor"],a:[0,2],e:"Menanam pohon, berlatih siaga, dan hemat energi membuat masyarakat lebih tangguh terhadap perubahan iklim."},
+{l:1,t:"m",q:"Korban diduga patah tulang lengan akibat longsor. Tindakan yang tepat adalah … (ketuk 2 jawaban yang benar)",o:["Meluruskan lengan dengan cepat","Menahan lengan dengan bidai dan perban tanpa memaksa meluruskan","Memastikan lokasi aman, lalu memanggil bantuan dengan menyampaikan lokasi, jumlah korban, dan kondisi korban","Menyuruh korban menggerakkan lengan agar tidak kaku"],a:[1,2],e:"Pastikan aman, fiksasi dengan bidai tanpa memaksa meluruskan, lalu panggil bantuan dengan informasi lengkap."},
+{l:2,t:"tf",q:"Es boleh ditempelkan langsung ke kulit saat melakukan RICE agar lebih dingin.",o:TF,a:[1],e:"Salah. Es harus dibungkus handuk atau kain, 15–20 menit, agar kulit tidak rusak."},
+{l:2,t:"tf",q:"Korban yang diduga patah tulang tidak dipaksa diluruskan, tetapi ditahan dengan bidai.",o:TF,a:[0],e:"Benar. Fiksasi menahan bagian cedera agar tidak bergerak dan tidak bertambah parah."},
+{l:2,t:"tf",q:"Mata yang perih terkena abu gunung api sebaiknya dikucek agar abu keluar.",o:TF,a:[1],e:"Salah. Jangan dikucek. Bilas dengan air bersih mengalir."},
+{l:2,t:"tf",q:"Mitigasi bencana hanya menjadi tugas pemerintah.",o:TF,a:[1],e:"Salah. Masyarakat, sekolah, dan murid juga berperan."},
+{l:2,t:"tf",q:"Resusitasi jantung paru (RJP) hanya dilakukan oleh orang yang terlatih.",o:TF,a:[0],e:"Benar. Dalam roleplay RJP tidak dipraktikkan; cukup panggil bantuan medis."},
+{l:2,t:"tf",q:"Luka bakar ringan dialiri air bersih yang mengalir sekitar 10 sampai 20 menit.",o:TF,a:[0],e:"Benar. Setelah itu tutup longgar dengan kasa bersih, jangan pecahkan lepuh."},
+{l:3,t:"s",q:"Saat banjir, adikmu (8 tahun) basah kuyup, menggigil, bibir pucat, tetapi sadar. Di dekatnya ada kabel listrik menjuntai. Urutan langkah yang paling tepat adalah …",o:["Cek bahaya kabel listrik, tenangkan adik, pindahkan ke tempat kering, ganti pakaian dan selimuti, beri minum hangat, pantau dan panggil bantuan bila tidak membaik","Langsung peluk dan angkat adik ke bawah kabel agar cepat hangat","Pijat tubuh adik dengan keras agar darahnya lancar","Biarkan adik tetap basah sampai bantuan datang"],a:[0],e:"Selalu mulai dari Danger (kabel listrik), lalu hangatkan korban dan pantau."},
+{l:3,t:"s",q:"Untuk bencana banjir, pasangan mitigasi yang benar adalah …",o:["Struktural: simulasi evakuasi. Nonstruktural: pompa air","Struktural: sistem drainase dan pompa air. Nonstruktural: simulasi evakuasi dan peringatan dini","Struktural: peringatan dini. Nonstruktural: tanggul","Struktural dan nonstruktural sama saja"],a:[1],e:"Struktural = pembangunan fisik. Nonstruktural = edukasi, simulasi, kebijakan, peringatan dini."},
+{l:3,t:"s",q:"Mengapa kerja sama dan komunikasi tim penolong sama pentingnya dengan koordinasi BNPB, BPBD, BASARNAS, dan PMI?",o:["Karena satu penolong yang bekerja sendiri selalu lebih cepat","Karena pembagian peran dan keputusan bersama mempercepat penanganan, mengurangi kesalahan, dan meningkatkan keamanan","Karena hanya pemimpin yang boleh berbicara","Karena tim tidak perlu berkomunikasi saat darurat"],a:[1],e:"Kolaborasi mempercepat penanganan, mengurangi kesalahan, meningkatkan keamanan, dan memberi dukungan emosional."},
+{l:3,t:"s",q:"Bagaimana kesiapsiagaan bencana dan kemampuan pertolongan pertama mendukung SDGs 3 (kehidupan sehat dan sejahtera)?",o:["Tidak berkaitan sama sekali","Pertolongan pertama yang benar menyelamatkan nyawa dan mempercepat pemulihan, dan pengetahuan kesehatan mengurangi risiko cedera","Hanya berkaitan dengan membangun kota","Hanya berkaitan dengan menanam pohon"],a:[1],e:"SDGs 3 berkaitan dengan kesehatan: menolong dengan benar menyelamatkan nyawa dan mempercepat pemulihan."}
+];
+var RANK=[[90,"🏆","Pahlawan Siaga"],[75,"🥇","Penolong Tangguh"],[60,"🥈","Tim Siaga"],[40,"🥉","Calon Penolong"],[0,"🌱","Pemula Siaga"]];
+function $(x){return document.getElementById(x)}
+var S={},idx,sel,locked,st,found;
+function show(n){["s0","s1","s2"].forEach(function(k,i){$(k).hidden=i!==n});window.scrollTo(0,0)}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
+function nilai(){return Math.round(st.ok/Q.length*100)}
+function start(){var n=$("nm").value.trim(),c=$("kl").value.trim();
+if(!n||!c){$("er").textContent="Isi nama dan kelas dulu ya, supaya nilaimu tercatat.";return}
+$("er").textContent="";S={n:n,c:c};
+st={combo:0,best:0,ok:0,lv:[0,0,0,0]};idx=0;$("cb").hidden=true;show(1);ask()}
+function ask(){var q=Q[idx];locked=false;sel=[];found=0;
+$("lv").textContent=L[q.l];$("no").textContent="Soal "+(idx+1)+"/"+Q.length;$("xp").textContent="Nilai "+nilai();
+$("pg").style.width=(idx/Q.length*100)+"%";
+$("q").textContent=q.q;$("fb").hidden=true;$("nx").hidden=true;$("hn").hidden=q.t!=="m";
+var ord=q.o.map(function(_,i){return i});if(q.t!=="tf")shuffle(ord);
+var box=$("op");box.innerHTML="";box.className="opts"+(q.t==="tf"?" tf":"");
+ord.forEach(function(oi,k){var b=document.createElement("button");b.className="o";b.type="button";b.dataset.i=oi;
+b.innerHTML=(q.t==="tf"?"":"<b>"+"ABCD"[k]+"</b>")+"<span></span>";b.lastChild.textContent=(q.t==="tf"?(oi===0?"✅ ":"❌ "):"")+q.o[oi];
+b.onclick=function(){pick(b,oi)};box.appendChild(b)})}
+function pick(b,oi){if(locked||b.disabled)return;var q=Q[idx];sel.push(oi);
+if(q.t==="m"){b.disabled=true;
+if(q.a.indexOf(oi)>-1){b.classList.add("ok");found++;
+if(found===q.a.length){judge(true)}else{var f=$("fb");f.className="fb ok";f.hidden=false;f.textContent="Benar! Masih ada jawaban benar lainnya, lanjut klik."}}
+else judge(false);return}
+judge(q.a.indexOf(oi)>-1)}
+function judge(ok){locked=true;var q=Q[idx];
+if(ok){st.ok++;st.lv[q.l]++;st.combo++;st.best=Math.max(st.best,st.combo)}else st.combo=0;
+document.querySelectorAll("#op .o").forEach(function(b){var i=+b.dataset.i;b.disabled=true;
+if(q.a.indexOf(i)>-1)b.classList.add("ok");else if(sel.indexOf(i)>-1)b.classList.add("no")});
+var f=$("fb");f.className="fb "+(ok?"ok":"no");f.hidden=false;
+f.innerHTML="<strong>"+(ok?["Mantap!","Tepat sekali!","Kamu siaga!","Keren, lanjut!"][idx%4]:"Belum tepat, tidak apa-apa.")+"</strong>";
+var s=document.createElement("span");s.textContent=q.e;f.appendChild(s);
+$("xp").textContent="Nilai "+nilai();var cb=$("cb");cb.hidden=st.combo<2;cb.textContent="🔥 combo x"+st.combo;
+$("nx").hidden=false;$("nx").textContent=idx===Q.length-1?"Lihat nilai":"Lanjut";$("nx").focus()}
+function finish(){show(2);
+var sc=nilai(),r=RANK.filter(function(x){return sc>=x[0]})[0];
+$("rk").textContent=r[1];$("rt").textContent=r[2];$("rn").textContent=S.n;$("rc").textContent=S.c;
+$("sc").textContent=sc;$("fm").textContent="Nilai = "+st.ok+" ÷ "+Q.length+" × 100";$("bn").textContent=st.ok+"/"+Q.length;$("mc").textContent="x"+st.best;
+var tot=[6,3,6,4];$("lvs").innerHTML="<h3>Hasil per level</h3>"+L.map(function(n,i){return "<p style='margin:.2rem 0'>"+n+": <b>"+st.lv[i]+"/"+tot[i]+"</b></p>"}).join("");
+if(sc>=60&&!matchMedia("(prefers-reduced-motion:reduce)").matches)confetti();
+try{var b=+localStorage.getItem("kuis-best")||0;if(sc>b)localStorage.setItem("kuis-best",sc)}catch(e){}}
+function confetti(){var e=["🎉","⭐","🧡","🚑","⛑️"];for(var i=0;i<28;i++){var s=document.createElement("span");s.className="conf";s.textContent=e[i%5];
+s.style.left=Math.random()*100+"vw";s.style.animationDuration=(2+Math.random()*2.5)+"s";s.style.animationDelay=Math.random()+"s";document.body.appendChild(s);setTimeout(function(x){x.remove()},6000,s)}}
+$("go").onclick=start;
+$("nx").onclick=function(){idx++;if(idx>=Q.length){finish()}else ask()};
+$("re").onclick=function(){show(0)};
+$("cp").onclick=function(){var t="Tantangan Penolong Pertama\n"+S.n+" • Kelas "+S.c+"\nNilai: "+$("sc").textContent+" ("+$("rt").textContent+")\nBenar "+st.ok+" dari "+Q.length;
+try{navigator.clipboard.writeText(t).then(function(){$("cm").textContent="Hasil tersalin."},function(){$("cm").textContent="Tidak bisa menyalin. Foto layar saja."})}catch(e){$("cm").textContent="Tidak bisa menyalin. Foto layar saja."}};
+$("th").onclick=function(){var r=document.documentElement,d=getComputedStyle(r).colorScheme==="dark";r.setAttribute("data-theme",d?"light":"dark")};
+["nm","kl"].forEach(function(k){$(k).addEventListener("keydown",function(e){if(e.key==="Enter")start()})});
+</script>
+</body>
+</html>
